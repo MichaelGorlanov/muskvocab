@@ -17,7 +17,7 @@ export function listOf(value) {
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-function shuffle(arr) {
+export function shuffle(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -148,7 +148,7 @@ const BUILDERS = {
 export function buildQuestions(words, mode) {
   if (!Array.isArray(words) || !words.length) return [];
   const builder = BUILDERS[mode] || BUILDERS.mixed;
-  return builder(words).filter(Boolean);
+  return shuffle(builder(words).filter(Boolean));
 }
 
 export function countQuestion(words, mode) {

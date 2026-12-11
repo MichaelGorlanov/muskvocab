@@ -5,7 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import UnitPicker from "@/components/UnitPicker";
 import FlashcardCard from "@/components/flashcards/FlashcardCard";
 import { listWords } from "@/lib/server-fns";
-import { scopeWords, unitsOf } from "@/lib/questions";
+import { scopeWords, shuffle, unitsOf } from "@/lib/questions";
 
 export const Route = createFileRoute("/flashcards")({
   validateSearch: (search) => ({
@@ -55,13 +55,7 @@ function FlashcardsPage() {
 
   const deck = useMemo(() => {
     const list = scopeWords(words, selected.join("|"));
-    if (!shuffleKey) return list;
-    const shuffled = [...list];
-    for (let i = shuffled.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
+    return shuffle(list);
   }, [words, selected, shuffleKey]);
 
   const total = deck.length;
