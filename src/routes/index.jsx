@@ -1,16 +1,25 @@
-import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Layers } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import HeroSection from "@/components/HeroSection";
 import ModeGrid from "@/components/ModeGrid";
 import UnitPicker from "@/components/UnitPicker";
-import { countQuestion, scopeWords, unitsOf, unitsParam } from "@/lib/questions";
+import {
+  countQuestion,
+  scopeWords,
+  unitsList,
+  unitsOf,
+  unitsParam,
+} from "@/lib/questions";
 import { MODES } from "@/lib/modes";
 import { listWords } from "@/lib/server-fns";
 
 export const Route = createFileRoute("/")({
   loader: async () => ({ words: await listWords() }),
+  validateSearch: (search) => ({
+    unit: typeof search.unit === "string" ? search.unit : undefined,
+  }),
   component: HomePage,
   head: () => ({
     meta: [
@@ -26,7 +35,15 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { words } = Route.useLoaderData();
-  const [selected, setSelected] = useState([]);
+  const { unit } = Route.useSearch();
+  const navigate = useNavigate();
+
+  const selected = useMemo(() => unitsList(unit), [unit]);
+
+  const setSelected = (next) => {
+    const param = unitsParam(next);
+    navigate({ to: "/", search: param ? { unit: param } : {}, replace: true });
+  };
 
   const units = useMemo(
     () =>
@@ -36,8 +53,6 @@ function HomePage() {
       })),
     [words]
   );
-
-  const unit = unitsParam(selected);
 
   const scoped = useMemo(() => scopeWords(words, unit), [words, unit]);
 

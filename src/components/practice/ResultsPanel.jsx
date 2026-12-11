@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { RotateCcw, Trophy } from "lucide-react";
 
-export default function ResultsPanel({ modeLabel, total, firstTry, missed, onRetry, unit }) {
+export default function ResultsPanel({ modeLabel, total, firstTry, missed, onRetry, unit, unitParam }) {
   const percent = total ? Math.round((firstTry / total) * 100) : 0;
   const headline = percent === 100 ? "Perfect round." : percent >= 70 ? "Nicely done." : "Keep going.";
 
@@ -56,6 +56,7 @@ export default function ResultsPanel({ modeLabel, total, firstTry, missed, onRet
           </button>
           <Link
             to="/"
+            search={unitParam ? { unit: unitParam } : {}}
             className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-border px-7 text-sm font-medium text-foreground transition-colors hover:bg-secondary sm:w-auto"
           >
             Back to modes

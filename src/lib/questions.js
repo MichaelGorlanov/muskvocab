@@ -180,6 +180,13 @@ export function unitsParam(names) {
   return Array.from(new Set((names || []).filter(Boolean))).join("|");
 }
 
+export function unitsList(param) {
+  return String(param || "")
+    .split("|")
+    .map((name) => name.trim())
+    .filter(Boolean);
+}
+
 export function unitsLabel(param) {
   return String(param || "")
     .split("|")

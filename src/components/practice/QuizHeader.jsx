@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-export default function QuizHeader({ modeLabel, unit, index, total }) {
+export default function QuizHeader({ modeLabel, unit, unitParam, index, total }) {
   const progress = total ? ((index + 1) / total) * 100 : 0;
   return (
     <div className="mb-10">
@@ -8,6 +8,7 @@ export default function QuizHeader({ modeLabel, unit, index, total }) {
         <div className="flex items-center gap-3">
           <Link
             to="/"
+            search={unitParam ? { unit: unitParam } : {}}
             className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
           >
             ← Exit
