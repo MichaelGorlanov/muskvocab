@@ -34,11 +34,13 @@ function PracticePage() {
   const { mode } = Route.useParams();
   const { unit } = Route.useSearch();
   const modeMeta = getMode(mode) || getMode("mixed");
+  // The everything drill always covers the whole course, whatever lessons are selected.
+  const scopeParam = modeMeta.key === "everything" ? undefined : unit;
 
   const { words: allWords } = Route.useLoaderData();
   const navigate = useNavigate();
 
-  const words = useMemo(() => scopeWords(allWords, unit), [allWords, unit]);
+  const words = useMemo(() => scopeWords(allWords, scopeParam), [allWords, scopeParam]);
 
   const units = useMemo(
     () =>
@@ -74,7 +76,7 @@ function PracticePage() {
       <SiteHeader />
 
       <main className="mx-auto w-full max-w-3xl px-6 py-10 sm:px-8 sm:py-14">
-        {questions !== null && allWords.length > 0 ? (
+        {questions !== null && allWords.length > 0 && modeMeta.key !== "everything" ? (
           <div className="mb-7 rounded-2xl border border-border/70 bg-card/60 px-4 py-3">
             <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
               Lessons in this drill
@@ -94,11 +96,11 @@ function PracticePage() {
             <h2 className="font-display text-2xl">Nothing to ask yet</h2>
             <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
               There are no words with the right details for this mode
-              {unit ? ` in ${unitsLabel(unit)}` : ""}.
+              {scopeParam ? ` in ${unitsLabel(scopeParam)}` : ""}.
             </p>
             <Link
               to="/"
-              search={unit ? { unit } : {}}
+              search={scopeParam ? { unit: scopeParam } : {}}
               className="mt-6 inline-flex min-h-[44px] items-center rounded-full border border-border px-6 text-sm font-medium transition-colors hover:bg-secondary"
             >
               Back to modes
@@ -107,8 +109,8 @@ function PracticePage() {
         ) : quiz.done ? (
           <ResultsPanel
             modeLabel={modeMeta.label}
-            unit={unitsLabel(unit)}
-            unitParam={unit}
+            unit={unitsLabel(scopeParam)}
+            unitParam={scopeParam}
             total={quiz.total}
             firstTry={quiz.firstTry}
             missed={quiz.missed}
@@ -118,8 +120,8 @@ function PracticePage() {
           <>
             <QuizHeader
               modeLabel={modeMeta.label}
-              unit={unitsLabel(unit)}
-              unitParam={unit}
+              unit={unitsLabel(scopeParam)}
+              unitParam={scopeParam}
               index={quiz.index}
               total={quiz.total}
             />

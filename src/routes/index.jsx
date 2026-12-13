@@ -57,8 +57,14 @@ function HomePage() {
   const scoped = useMemo(() => scopeWords(words, unit), [words, unit]);
 
   const counts = useMemo(
-    () => Object.fromEntries(MODES.map((m) => [m.key, countQuestion(scoped, m.key)])),
-    [scoped]
+    () =>
+      Object.fromEntries(
+        MODES.map((m) => [
+          m.key,
+          countQuestion(m.key === "everything" ? words : scoped, m.key),
+        ])
+      ),
+    [words, scoped]
   );
 
   return (
@@ -88,7 +94,7 @@ function HomePage() {
               Step 2 — pick your drill
             </p>
             <h2 className="mt-3 max-w-xl font-display text-[clamp(2rem,4vw,2.9rem)] leading-[1.08] tracking-tight text-foreground">
-              Five ways to lock the words in
+              Six ways to lock the words in
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">

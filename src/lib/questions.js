@@ -143,6 +143,13 @@ const BUILDERS = {
       if (listOf(word.antonyms).length) kinds.push(antonymQuestion);
       return pick(kinds)(word, words);
     }),
+  everything: (words) =>
+    words.flatMap((word) => [
+      definitionQuestion(word, words),
+      spellingQuestion(word),
+      ...listOf(word.synonyms).map((answer) => synonymQuestion(word, words, answer)),
+      antonymQuestion(word, words),
+    ]),
 };
 
 export function buildQuestions(words, mode) {
@@ -165,6 +172,13 @@ export function countQuestion(words, mode) {
       return words.filter((w) => clean(w.term) && clean(w.definition)).length;
     case "spelling":
       return words.filter((w) => clean(w.term)).length;
+    case "everything":
+      return (
+        countQuestion(words, "synonyms") +
+        countQuestion(words, "antonyms") +
+        countQuestion(words, "definitions") +
+        countQuestion(words, "spelling")
+      );
     case "mixed":
     default:
       return words.filter((w) => clean(w.term)).length;

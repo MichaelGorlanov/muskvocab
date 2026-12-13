@@ -1,4 +1,4 @@
-import { ArrowLeftRight, BookOpen, Equal, Keyboard, Shuffle } from "lucide-react";
+import { ArrowLeftRight, BookOpen, Equal, Keyboard, Layers, Shuffle } from "lucide-react";
 
 export const MODES = [
   {
@@ -30,6 +30,12 @@ export const MODES = [
     label: "Mixed",
     blurb: "Every word, every question type.",
     icon: Shuffle,
+  },
+  {
+    key: "everything",
+    label: "Everything",
+    blurb: "Every question type for every word — all lessons at once.",
+    icon: Layers,
   },
 ];
 
